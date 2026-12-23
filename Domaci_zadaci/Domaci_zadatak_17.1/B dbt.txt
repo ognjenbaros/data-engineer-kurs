@@ -1,0 +1,13 @@
+{{ config(materialized='view') }}
+
+SELECT d.region,
+        COUNT(*) AS broj_dostava,
+        ROUND(100 * COUNT(f.kasni) / COUNT(*), 2)  AS procenat_kasnih,
+        sum(CASE WHEN f.payment_type = '1' THEN 1 ELSE 0 END) AS placanje_1,
+        sum(CASE WHEN f.payment_type = '2' THEN 1 ELSE 0 END) AS placanje_2,
+        sum(CASE WHEN f.payment_type = '3' THEN 1 ELSE 0 END) AS placanje_3,
+        SUM(CASE WHEN f.trajanje_min > 60 THEN 1 ELSE 0 END) AS duze_od_60_min,
+        round(avg(f.trajanje_min) / 60, 1) AS prosek_trajanja_h
+FROM {{ref('fact_dostave')}} AS f
+JOIN {{ref('dim_zona')}} AS d ON d.zona_key = f.pickup_zona_key
+GROUP BY d.region;
