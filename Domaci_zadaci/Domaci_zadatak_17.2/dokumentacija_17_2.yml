@@ -1,0 +1,60 @@
+version: 2
+
+models:
+  - name: 'fact_mesecne_dostave_po_zoni'
+    description: 'Tabela u kojoj jedan red predstavlja dostave za jednu kombinaciju meseca i zone'
+    config:
+      tags: 'domaci_17.2'
+    columns:
+      - name: 'mesec_key'
+        description: 'Mesec u formatu yyyy-MM, takođe ključ za ovu tabelu'
+      - name: 'zona_key'
+        description: 'Jedinstveni kod zone u kojoj je paket preuzet i drugi ključ ove tabele'
+      - name: 'broj_dostava'
+        description: 'Ukupan broj dostava po mesecu, po zoni'
+      - name: 'ukupna_udaljenost_km'
+        description: 'Udaljenost pređena pri vršenju dostave izražena u kilometrima za svaki mesec po zoni'
+      - name: 'prosecna_udaljenost_km'
+        description: 'Prosečna udaljenost pri vršenju dostave izražena u kilometrima za svaki mesec po zoni'
+  
+  - name: 'agg_dostave_po_nacinu_placanja'
+    description: 'View u kojoj jedan red predstavlja dostave za jedan način plaćanja dostave'
+    config:
+      tags: 'domaci_17.2'
+    columns:
+      - name: 'payment_type'
+        description: 'Način plaćanja predstavljen brojnom oznakom'
+      - name: 'broj_dostava'
+        description: 'Broj dostava po načinu plaćanja'
+      - name: 'ukupna_vrednost'
+        description: 'Ukupna vrednost dostava po načinu plaćanja'
+      - name: 'prosecna_vrednost_dostave'
+        description: 'Prosečna vrednost dostave za svaki od načina plaćanja'
+      - name: 'procenat_u_ukupnom_broju'
+        description: 'Procenat udela u ukupnom broju dostava po načinu plaćanja'
+
+  - name: 'agg_vrednost_po_sluzbi'
+    description: 'Tabela u kojoj jedan red predstavlja dostave za jednu kurirsku službu'
+    config:
+      tags: 'domaci_17.2'
+    columns:
+      - name: 'naziv'
+        description: 'Ime kurirske službe i predstavlja ključ ov'
+      - name: 'ukupan_broj_dostava'
+        description: 'Ukupan broj dostava po kurirskoj službi'
+      - name: 'ukupan_iznos_naplacen_za_dostave'
+        description: 'Ukupan iznost naplaćen za dostave po kurirskoj službi'
+  
+  - name: 'agg_dostave_po_zoni'
+    description: 'Tabela u kojoj jedan red predstavlja dostave u jednoj zoni'
+    config:
+      tags: 'domaci_17.2'
+    columns:
+      - name: 'zona_key'
+        description: 'Jedinstveni kod zone u kojoj je paket preuzet'
+      - name: 'broj_dostava'
+        description: 'Ukupan broj dostava po zoni'
+      - name: 'prosecna_vrednost_dostave'
+        description: 'Prosečna vrednost pošiljke po zoni'
+      - name: 'prosecno_trajanje_min'
+        description: 'Prosečno trajanje dostave po zoni, izraženo u minutima'

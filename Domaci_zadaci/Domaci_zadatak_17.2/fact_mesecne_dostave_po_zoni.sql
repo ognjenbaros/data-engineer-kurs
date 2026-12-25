@@ -8,6 +8,6 @@ SELECT  DATE_FORMAT(datum_key, 'yyyy-MM') AS mesec_key,
 
 FROM {{ref('fact_dostave')}}
 {% if is_incremental() %}
-WHERE mesec_key >= (SELECT MAX(mesec_key) FROM {{this}})
+WHERE DATE_FORMAT(datum_key, 'yyyy-MM') >= (SELECT MAX(mesec_key) FROM {{this}})
 {% endif %}
 GROUP BY mesec_key, zona_key;
