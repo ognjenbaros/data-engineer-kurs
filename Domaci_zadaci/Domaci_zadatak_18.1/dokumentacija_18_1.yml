@@ -1,0 +1,24 @@
+version: 2
+
+models:
+  - name: 'fact_dnevni_pregled_po_nacinu_placanja'
+    description: 'Tabela koja prikazuje dostave po datumu i načinu plaćanja'
+    columns:
+      - name: 'datum_key'
+        description: 'Datum preuzimanja dostave, prvi key ove tabele'
+        tests:
+          - not_null
+      - name: 'payment_type'
+        description: 'Način plaćanja'
+        tests:
+          - not_null
+          - accepted_values:
+              arguments: 
+                values: ['1', '2', '3']
+
+      - name: 'broj_dostava'
+        description: 'Broj dostava po datumu, po načinu plaćanja'
+      - name: 'ukupna_vrednost'
+        description: 'Ukupna vrednost dostave po datumu, po naćinu plaćanja'
+      - name: 'prosecna_vrednost'
+        description: 'Prosečna vrednost dostave po datumu, po načinu plaćanja'
